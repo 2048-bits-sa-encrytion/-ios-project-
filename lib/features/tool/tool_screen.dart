@@ -223,10 +223,6 @@ class _ToolScreenState extends State<ToolScreen> {
         return _onDeviceHash(tool, input, sha224.convert(utf8.encode(input)).toString());
       case 'hash_sha384':
         return _onDeviceHash(tool, input, sha384.convert(utf8.encode(input)).toString());
-      case 'hash_sha256':
-        return _onDeviceHash(tool, input, sha256.convert(utf8.encode(input)).toString());
-      case 'hash_sha512':
-        return _onDeviceHash(tool, input, sha512.convert(utf8.encode(input)).toString());
       case 'base64_encode':
         return _onDeviceText(tool, input, base64Encode(utf8.encode(input)), 'Base64 encoded');
       case 'base64_decode':
@@ -526,6 +522,10 @@ class _ToolScreenState extends State<ToolScreen> {
         title: Text(_tool!.name),
         centerTitle: true,
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
       body: SafeArea(
         child: _isLoading

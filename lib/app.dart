@@ -45,6 +45,24 @@ class _OsintAppState extends State<OsintApp> {
     super.dispose();
   }
 
+  /// Builds a route with slide transition and proper settings passthrough.
+  static PageRouteBuilder<T> _route<T>(Widget child, RouteSettings settings) {
+    return PageRouteBuilder<T>(
+      settings: settings,
+      pageBuilder: (_, __, ___) => child,
+      transitionsBuilder: (_, animation, __, child) {
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+          child: child,
+        );
+      },
+      transitionDuration: const Duration(milliseconds: 280),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -57,32 +75,33 @@ class _OsintAppState extends State<OsintApp> {
       onGenerateRoute: (settings) {
         switch (settings.name) {
           case '/':
-            return MaterialPageRoute(builder: (_) => const HomeScreen());
+            return _route(const HomeScreen(), settings);
           case '/category':
-            return MaterialPageRoute(builder: (_) => const CategoryScreen());
+            return _route(const CategoryScreen(), settings);
           case '/tool':
-            return MaterialPageRoute(builder: (_) => const ToolScreen());
+            return _route(const ToolScreen(), settings);
           case '/tool-result':
             final args = settings.arguments as Map<String, dynamic>;
-            return MaterialPageRoute(
-              builder: (_) => ToolResultScreen(
+            return _route(
+              ToolResultScreen(
                 tool: args['tool'] as OsintTool,
                 result: args['result'] as OsintResult,
                 inputValues: args['inputValues'] as Map<String, String>? ?? {},
               ),
+              settings,
             );
           case '/search':
-            return MaterialPageRoute(builder: (_) => const SearchScreen());
+            return _route(const SearchScreen(), settings);
           case '/favorites':
-            return MaterialPageRoute(builder: (_) => const FavoritesScreen());
+            return _route(const FavoritesScreen(), settings);
           case '/history':
-            return MaterialPageRoute(builder: (_) => const HistoryScreen());
+            return _route(const HistoryScreen(), settings);
           case '/security':
-            return MaterialPageRoute(builder: (_) => const SecurityScreen());
+            return _route(const SecurityScreen(), settings);
           case '/settings':
-            return MaterialPageRoute(builder: (_) => const SettingsScreen());
+            return _route(const SettingsScreen(), settings);
           default:
-            return MaterialPageRoute(builder: (_) => const HomeScreen());
+            return _route(const HomeScreen(), settings);
         }
       },
     );

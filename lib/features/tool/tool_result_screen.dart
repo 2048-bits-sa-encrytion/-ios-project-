@@ -34,6 +34,10 @@ class _ToolResultScreenState extends State<ToolResultScreen> {
         title: Text(widget.tool.name),
         centerTitle: true,
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.share_outlined),
