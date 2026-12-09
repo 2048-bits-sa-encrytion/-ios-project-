@@ -1,0 +1,348 @@
+import 'package:flutter/material.dart';
+
+import '../models/osint_models.dart';
+import 'osint_icons.dart';
+
+OsintTool _api1(String id, String name, String desc, String cat,
+    IconData icon, String endpoint, {String summary = '', String? disclaimer}) {
+  return OsintTool(
+    id: id,
+    name: name,
+    description: desc,
+    category: cat,
+    icon: icon,
+    type: OsintToolType.api,
+    endpoint: endpoint,
+    parameters: [
+      ToolParameter(
+        key: 'target',
+        label: 'Target',
+        hint: 'Enter IP, domain, or coordinates',
+        inputType: ToolInputType.text,
+        required: true,
+        placeholder: 'example.com',
+      ),
+    ],
+    resultSummary: summary,
+    isOnDevice: false,
+    disclaimer: disclaimer,
+  );
+}
+
+OsintTool _api2(String id, String name, String desc, String cat,
+    IconData icon, String endpoint, {String summary = '', String? disclaimer}) {
+  return OsintTool(
+    id: id,
+    name: name,
+    description: desc,
+    category: cat,
+    icon: icon,
+    type: OsintToolType.api,
+    endpoint: endpoint,
+    parameters: [
+      ToolParameter(
+        key: 'query',
+        label: 'Query',
+        hint: 'Enter search term',
+        inputType: ToolInputType.text,
+        required: true,
+        placeholder: 'Search...',
+      ),
+    ],
+    resultSummary: summary,
+    isOnDevice: false,
+    disclaimer: disclaimer,
+  );
+}
+
+OsintTool _device1(String id, String name, String desc, String cat,
+    IconData icon, {String summary = '', String? disclaimer}) {
+  return OsintTool(
+    id: id,
+    name: name,
+    description: desc,
+    category: cat,
+    icon: icon,
+    type: OsintToolType.onDevice,
+    endpoint: null,
+    parameters: [
+      ToolParameter(
+        key: 'input',
+        label: 'Input',
+        hint: 'Enter text to process',
+        inputType: ToolInputType.multiline,
+        required: true,
+        placeholder: 'Paste text here...',
+      ),
+    ],
+    resultSummary: summary,
+    isOnDevice: true,
+    disclaimer: disclaimer,
+  );
+}
+
+OsintTool _device2(String id, String name, String desc, String cat,
+    IconData icon, {String summary = '', String? disclaimer}) {
+  return OsintTool(
+    id: id,
+    name: name,
+    description: desc,
+    category: cat,
+    icon: icon,
+    type: OsintToolType.onDevice,
+    endpoint: null,
+    parameters: [
+      ToolParameter(
+        key: 'lat',
+        label: 'Latitude',
+        hint: 'e.g. 40.7128',
+        inputType: ToolInputType.text,
+        required: true,
+        placeholder: '40.7128',
+      ),
+      ToolParameter(
+        key: 'lon',
+        label: 'Longitude',
+        hint: 'e.g. -74.0060',
+        inputType: ToolInputType.text,
+        required: true,
+        placeholder: '-74.0060',
+      ),
+    ],
+    resultSummary: summary,
+    isOnDevice: true,
+    disclaimer: disclaimer,
+  );
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// CATEGORY: Geo / Location
+// ════════════════════════════════════════════════════════════════════════════
+
+final List<OsintTool> geoLocationTools = [
+  _api1(
+    'reverse_geocode',
+    'Reverse Geocode',
+    'Convert coordinates to a human-readable address.',
+    'geo_location',
+    OsintIcons.location,
+    'https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=json',
+    summary: 'Address from coordinates',
+    disclaimer:
+        'Uses OpenStreetMap Nominatim. Please respect their usage policy (max 1 request/second).',
+  ),
+  _api1(
+    'forward_geocode',
+    'Forward Geocode',
+    'Convert an address or place name to coordinates.',
+    'geo_location',
+    OsintIcons.location,
+    'https://nominatim.openstreetmap.org/search?q={query}&format=json',
+    summary: 'Coordinates from address',
+    disclaimer:
+        'Uses OpenStreetMap Nominatim. Please respect their usage policy (max 1 request/second).',
+  ),
+  _api1(
+    'place_details',
+    'Place Details',
+    'Detailed information about a place or landmark.',
+    'geo_location',
+    OsintIcons.location,
+    'https://nominatim.openstreetmap.org/search?q={query}&format=json&details=1',
+    summary: 'Place details',
+  ),
+  _api1(
+    'nearby_places',
+    'Nearby Places',
+    'Find places near a set of coordinates.',
+    'geo_location',
+    OsintIcons.location,
+    'https://nominatim.openstreetmap.org/search?q={query}&format=json',
+    summary: 'Nearby results',
+  ),
+  _api1(
+    'timezone_from_coords',
+    'Timezone from Coordinates',
+    'Timezone for a latitude/longitude pair.',
+    'geo_location',
+    OsintIcons.clock,
+    'https://worldtimeapi.org/api/timezone/Etc/UTC',
+    summary: 'Timezone',
+    disclaimer:
+        'Timezone-by-coordinates uses a free reference service; results are approximate.',
+  ),
+  _api1(
+    'timezone_from_ip',
+    'Timezone from IP',
+    'Timezone associated with an IP address.',
+    'geo_location',
+    OsintIcons.clock,
+    'http://ip-api.com/json/{target}',
+    summary: 'Timezone',
+  ),
+  _api1(
+    'country_info',
+    'Country Info',
+    'Full country profile: capital, population, region, currencies, languages.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Country profile',
+  ),
+  _api1(
+    'country_by_code',
+    'Country by Code',
+    'Look up a country by its ISO 3166-1 alpha-2 code.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/alpha/{query}',
+    summary: 'Country by code',
+  ),
+  _api1(
+    'currency_by_country',
+    'Currency by Country',
+    'Currencies used in a country.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Currencies',
+  ),
+  _api1(
+    'language_by_country',
+    'Language by Country',
+    'Languages spoken in a country.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Languages',
+  ),
+  _api1(
+    'capital_city',
+    'Capital City',
+    'Capital city of a country.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Capital',
+  ),
+  _api1(
+    'population_info',
+    'Population Info',
+    'Population and area figures for a country.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Population / area',
+  ),
+  _api1(
+    'continent_info',
+    'Continent Info',
+    'Continent and subregion for a country.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Continent / region',
+  ),
+  _api1(
+    'bordering_countries',
+    'Bordering Countries',
+    'Countries that share a land border.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Borders',
+  ),
+  _api1(
+    'calling_code',
+    'Calling Code',
+    'International dialing code for a country.',
+    'geo_location',
+    OsintIcons.phone,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'Calling code',
+  ),
+  _api1(
+    'country_tld',
+    'Country TLD',
+    'Top-level domain(s) for a country.',
+    'geo_location',
+    OsintIcons.location,
+    'https://restcountries.com/v3.1/name/{query}',
+    summary: 'TLD',
+  ),
+  _api1(
+    'sunrise_sunset',
+    'Sunrise / Sunset',
+    'Sunrise and sunset times for coordinates on a given date.',
+    'geo_location',
+    OsintIcons.clock,
+    'https://api.sunrise-sunset.org/json?lat={lat}&lng={lon}&formatted=0',
+    summary: 'Sunrise / sunset times',
+  ),
+  _device1(
+    'moon_phase',
+    'Moon Phase',
+    'Current moon phase estimate computed on-device.',
+    'geo_location',
+    OsintIcons.clock,
+    summary: 'Moon phase',
+  ),
+  _device1(
+    'coordinate_distance',
+    'Coordinate Distance',
+    'Distance between two points on Earth (haversine formula).',
+    'geo_location',
+    OsintIcons.map,
+    summary: 'Distance',
+  ),
+  _device1(
+    'coordinate_bearing',
+    'Coordinate Bearing',
+    'Bearing (direction) from one point to another.',
+    'geo_location',
+    OsintIcons.map,
+    summary: 'Bearing',
+  ),
+  _device1(
+    'coordinate_midpoint',
+    'Coordinate Midpoint',
+    'Midpoint between two coordinates.',
+    'geo_location',
+    OsintIcons.map,
+    summary: 'Midpoint',
+  ),
+  _device1(
+    'coordinate_format_converter',
+    'Coordinate Format Converter',
+    'Convert between decimal degrees, DMS, and other formats.',
+    'geo_location',
+    OsintIcons.tools,
+    summary: 'Converted coordinates',
+  ),
+  _device1(
+    'coordinate_validator',
+    'Coordinate Validator',
+    'Validate latitude/longitude ranges (-90 to 90, -180 to 180).',
+    'geo_location',
+    OsintIcons.shield,
+    summary: 'Validity',
+  ),
+  _device1(
+    'location_from_ip',
+    'Location from IP',
+    'Approximate city/region/country from an IP address.',
+    'geo_location',
+    OsintIcons.ip,
+    summary: 'Approximate location',
+    disclaimer: 'IP geolocation is approximate and not precise location tracking.',
+  ),
+  _device1(
+    'ip_to_coordinates',
+    'IP to Coordinates',
+    'Latitude/longitude estimate for an IP address.',
+    'geo_location',
+    OsintIcons.ip,
+    summary: 'Coordinates',
+    disclaimer: 'IP-to-coordinates is approximate, not precise.',
+  ),
+];
